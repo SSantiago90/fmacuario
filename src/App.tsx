@@ -764,38 +764,42 @@ function Contacto() {
             </div>
           </div>
 
-          {/* Map Placeholder */}
+          {/* Interactive Map */}
           <div className="glass-card rounded-2xl overflow-hidden relative min-h-[400px]">
-            <div className="map-shimmer absolute inset-0" />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center">
-                <MapPin size={32} className="text-cyan-400" />
-              </div>
-              <div className="text-center">
-                <p className="text-white font-semibold mb-1">San José de Feliciano</p>
-                <p className="text-slate-400 text-sm">Entre Ríos, Argentina</p>
-              </div>
-              <a
-                href="https://www.google.com/maps/place/Concordia+62,+San+José+de+Feliciano,+Entre+Ríos,+Argentina"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-accent text-white text-sm font-semibold hover:shadow-lg hover:shadow-cyan-400/25 transition-all"
-              >
-                <ExternalLink size={16} />
-                Ver en Google Maps
-              </a>
-            </div>
+            {/* OpenStreetMap Embed */}
+            <iframe
+              title="Ubicación de FM Acuario 90.5 MHz"
+              width="100%"
+              height="100%"
+              className="absolute inset-0 w-full h-full border-0"
+              src={`https://www.openstreetmap.org/export/embed.html?bbox=${-58.7494131 - 0.008}%2C${-30.3861518 - 0.005}%2C${-58.7494131 + 0.008}%2C${-30.3861518 + 0.005}&layer=mapnik&marker=-30.3861518%2C-58.7494131`}
+              style={{ filter: "saturate(0.85) contrast(1.05)" }}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+            />
 
-            {/* Decorative grid */}
-            <div className="absolute inset-0 opacity-[0.04]">
-              <svg width="100%" height="100%">
-                <defs>
-                  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#00d4ff" strokeWidth="0.5" />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#grid)" />
-              </svg>
+            {/* Overlay info bar */}
+            <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-navy-900/95 via-navy-900/80 to-transparent pt-10 pb-4 px-5">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-cyan-400/10 flex items-center justify-center shrink-0">
+                    <MapPin size={20} className="text-cyan-400" />
+                  </div>
+                  <div>
+                    <p className="text-white font-semibold text-sm">San José de Feliciano</p>
+                    <p className="text-slate-400 text-xs">Concordia 62 · Entre Ríos, Argentina</p>
+                  </div>
+                </div>
+                <a
+                  href="https://www.google.com/maps/search/?api=1&query=-30.3861518,-58.7494131"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-accent text-white text-xs font-semibold hover:shadow-lg hover:shadow-cyan-400/25 transition-all"
+                >
+                  <ExternalLink size={14} />
+                  Abrir en Google Maps
+                </a>
+              </div>
             </div>
           </div>
         </div>
